@@ -1,6 +1,7 @@
 import re, os, shutil
 guides=[('plunge-pool-guide.html','plunge-pool','Plunge-Pool-Welcome-Guide.pdf'),
         ('green-pool-guide.html','green-pool','Green-Pool-Recovery-Guide.pdf'),
+        ('chlorinator-guide.html','chlorinator','Chlorinator-Pump-Out-Guide.pdf'),
         ('heat-pump-guide.html','heat-pump','Heat-Pump-Owners-Guide.pdf'),
         ('stain-guide.html','stains','Pool-Stain-Guide.pdf'),
         ('naked-guide.html','naked-pool','Naked-Pool-Owners-Guide.pdf')]

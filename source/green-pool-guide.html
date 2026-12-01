@@ -161,12 +161,47 @@ footer p { color: #E6F1FA; max-width: 60ch; margin-inline: auto; }
   #prevent { padding-top: 5mm; }
   .phone { font-size: 22pt; line-height: 1.1; }
 }
+/* Dose calculator (screen only) */
+.calc { background: var(--white); border: 2px solid var(--swim); border-radius: 16px; padding: 18px 20px; display: grid; gap: 14px; max-width: 70ch; }
+.calc-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.calc label { display: grid; gap: 4px; font-size: 0.9rem; color: var(--muted); align-content: start; }
+.calc input, .calc select { font: inherit; font-size: 1rem; color: var(--ink); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); width: 100%; min-width: 0; }
+.calc-out { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.calc-out div { background: var(--foam); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; }
+.calc-out span { font-size: 0.9rem; color: var(--muted); }
+.calc-out b { font-size: 1.6rem; color: var(--deep); font-variant-numeric: tabular-nums; }
+.calc-note { font-size: 0.88rem; color: var(--muted); }
+@media print { .calc { display: none !important; } }
+@media (max-width: 640px) { .calc-in, .calc-out { grid-template-columns: minmax(0, 1fr); } }
+
 @media (max-width: 640px) {
   .photos { grid-template-columns: minmax(0, 1fr); }
   .treat { grid-template-columns: 5rem minmax(0, 1fr); gap: 14px; }
   .scale, .pair, .prevent { grid-template-columns: minmax(0, 1fr); }
   .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cover .wrap { padding-block: 32px 80px; }
+}
+
+/* Consistency pass (screen only, print layout untouched): full-width components, even card spacing, better line breaks */
+@media screen {
+  p, li, dd, dt, td, th, figcaption, label, .tip, .note, .lede { text-wrap: pretty; }
+  .cover .dont, .cover .pill, .tag, .for, .model { text-wrap: balance; }
+  .naked-note, .dose, .calc { max-width: none; }
+}
+
+@media print {
+  .naked-note, .dose { max-width: none; }
+  .shade { padding-top: 7mm; }
+  .cover .wrap { padding-block: 10mm 15mm; }
+}
+@media screen and (max-width: 640px) {
+  .mustard { padding: 16px; }
+  .treat { grid-template-columns: 4rem minmax(0, 1fr); gap: 10px 14px; padding: 16px; }
+  .treat > div { display: contents; }
+  .treat img { grid-column: 1; grid-row: 1; max-width: 4rem; }
+  .treat h3 { grid-column: 2; grid-row: 1; align-self: center; }
+  .treat ol, .treat .warn { grid-column: 1 / -1; }
+  .treat ol { margin-top: 0; }
 }
 </style>
 
@@ -212,7 +247,47 @@ footer p { color: #E6F1FA; max-width: 60ch; margin-inline: auto; }
         </div>
       </article>
     </div>
-    <p class="dose"><b>Working out your dose:</b> 1 litre of 12.5% liquid chlorine adds roughly 12 ppm to every 10,000 litres of water. A 40,000 L pool needs about 3.5 L to reach 10 ppm. Not sure of your volume? Bring a water sample and we'll calculate it for you.</p>
+    <p class="dose"><b>Working out your dose:</b> 1 litre of 12.5% liquid chlorine adds roughly 12 ppm to every 10,000 litres of water. 150 g of granular chlorine (65–70% calcium hypochlorite) adds roughly 10 ppm to every 10,000 litres. A 40,000 L pool needs about 3.5 L of liquid or 600 g of granular to reach 10 ppm. Not sure of your volume? Bring a water sample and we'll calculate it for you.</p>
+    <div class="calc" id="calc">
+      <h3>Dose calculator</h3>
+      <div class="calc-in">
+        <label>Pool volume (litres)<input id="calc-vol" type="number" inputmode="numeric" min="1000" step="1000" placeholder="e.g. 40000"></label>
+        <label>How green is it?<select id="calc-shade"><option value="10">Light green or teal</option><option value="20">Mid green</option><option value="30">Dark green</option></select></label>
+        <label>Chlorine reading now (ppm)<input id="calc-now" type="number" inputmode="decimal" min="0" step="0.5" value="0"></label>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <div><span>Liquid chlorine (12.5%)</span><b id="calc-liquid">&ndash;</b></div>
+        <div><span>Granular chlorine (65&ndash;70%)</span><b id="calc-gran">&ndash;</b></div>
+      </div>
+      <p class="calc-note">Use one or the other, not both. Doses are approximate. If you're unsure, bring in a water sample.</p>
+    </div>
+    <script>
+    (function () {
+      var vol = document.getElementById('calc-vol');
+      var shade = document.getElementById('calc-shade');
+      var now = document.getElementById('calc-now');
+      var outL = document.getElementById('calc-liquid');
+      var outG = document.getElementById('calc-gran');
+      function update() {
+        var v = parseFloat(vol.value);
+        var target = parseFloat(shade.value);
+        var current = parseFloat(now.value) || 0;
+        if (!(v > 0)) { outL.textContent = '–'; outG.textContent = '–'; return; }
+        var ppm = target - current;
+        if (ppm <= 0) { outL.textContent = 'None needed'; outG.textContent = 'None needed'; return; }
+        var grams = v * ppm / 1000;
+        var litres = Math.ceil(grams / 125 * 2) / 2;
+        var gran = Math.max(50, Math.round(grams / 0.65 / 50) * 50);
+        outL.textContent = litres + ' L';
+        outG.textContent = gran >= 1000 ? (gran / 1000) + ' kg' : gran + ' g';
+      }
+      [vol, shade, now].forEach(function (el) {
+        el.addEventListener('input', update);
+        el.addEventListener('change', update);
+      });
+      update();
+    })();
+    </script>
   </div>
 </section>
 
@@ -239,7 +314,7 @@ footer p { color: #E6F1FA; max-width: 60ch; margin-inline: auto; }
       <li><div><h3>Test the water</h3><p>Bring a sample to Swimart Bli Bli, or test at home for chlorine, pH and stabiliser. Fill a clean bottle from elbow depth, away from the return jets.</p></div></li>
       <li><div><h3>Bring the pH down to 7.2–7.4</h3><p>Chlorine works much harder at a lower pH. Add acid in small doses with the pump running and retest after an hour.</p></div></li>
       <li><div><h3>Brush every surface</h3><p>Brush the walls, floor, steps and corners hard. This breaks up the algae so the chlorine can reach it.</p></div></li>
-      <li><div><h3>Shock the pool at dusk</h3><p>Pour the liquid chlorine slowly around the edge of the pool with the pump running. Adding it in the evening stops the sun burning it off before it works.</p><p class="tip">Use the shock level from the severity scale for your shade of green.</p></div></li>
+      <li><div><h3>Shock the pool at dusk</h3><p>With the pump running, pour liquid chlorine slowly around the edge of the pool. Dissolve granular chlorine in a bucket of pool water first, then pour it around the edge. Never put granular chlorine in the skimmer. Adding chlorine in the evening stops the sun burning it off before it works.</p><p class="tip">Use the shock level from the severity scale for your shade of green. For granular, use calcium hypochlorite, not stabilised chlorine, which builds up stabiliser in the water.</p></div></li>
       <li><div><h3>Run the pump around the clock</h3><p>Keep the pump on 24 hours a day until the water is clear. If you have a chlorinator, turn its output up to maximum.</p></div></li>
       <li><div><h3>Clean the filter every day</h3><p>Dead algae clogs the filter fast. Hose out a cartridge or backwash a sand or glass filter whenever the pressure gauge climbs.</p></div></li>
       <li><div><h3>Check the chlorine next morning</h3><p>If chlorine has dropped to zero overnight, the algae is still winning. Brush again and repeat the shock. Keep going until some chlorine is still there in the morning.</p></div></li>

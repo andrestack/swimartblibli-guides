@@ -154,6 +154,37 @@ footer p { color: #E6F1FA; max-width: 60ch; margin-inline: auto; }
   .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .cover .wrap { padding-block: 32px 80px; }
 }
+
+/* Consistency pass (screen only, print layout untouched): full-width components, even card spacing, better line breaks */
+@media screen {
+  p, li, dd, dt, td, th, figcaption, label, .tip, .note, .lede { text-wrap: pretty; }
+  .cover .dont, .cover .pill, .tag, .for, .model { text-wrap: balance; }
+  .naked-note, .dose, .calc { max-width: none; }
+}
+
+@media screen and (max-width: 640px) {
+  table.stk, table.stk tbody { display: block; }
+  table.stk thead { display: none; }
+  table.stk { border-top: 2px solid var(--deep); }
+  table.stk tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 12px; }
+  table.stk tbody tr:nth-child(even) { background: var(--foam); }
+  table.stk tbody tr td { background: transparent; padding: 0; }
+  table.stk td:first-child { font-weight: 700; color: var(--deep); }
+  table.stk td:nth-child(n+3) { grid-column: 1 / -1; font-size: 0.93rem; color: var(--muted); }
+  table.stk.stk-all tr { grid-template-columns: minmax(0, 1fr); }
+  table.stk.stk-all td { grid-column: 1 / -1; font-size: 0.95rem; color: var(--ink); }
+  table.stk.stk-all td:first-child { font-size: 1rem; color: var(--deep); }
+  table.stk.stk-all td:nth-child(2)::before { content: "Means: "; font-weight: 700; color: var(--swim); }
+  table.stk.stk-all td:nth-child(3)::before { content: "Fix: "; font-weight: 700; color: var(--swim); }
+  table.stk.stk-often td:nth-child(3)::before { content: "Test: "; font-weight: 700; color: var(--swim); }
+}
+
+@media screen {
+  .temps { gap: 16px; }
+  .temp, .card { padding: 18px 20px; }
+  .normal { padding: 20px; }
+  .normal .grid div { align-content: start; }
+}
 </style>
 
 <header class="cover">
@@ -334,7 +365,7 @@ footer p { color: #E6F1FA; max-width: 60ch; margin-inline: auto; }
     </div>
     <div class="chem">
     <div class="tablewrap">
-      <table>
+      <table class="stk">
         <thead><tr><th>Keep water within</th><th>Range</th><th>Why it matters</th></tr></thead>
         <tbody>
           <tr><td>pH</td><td class="target">7.2–7.6</td><td>Low pH attacks the titanium heat exchanger.</td></tr>

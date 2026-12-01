@@ -147,6 +147,15 @@ footer p { color: #E6F1FA; max-width: 60ch; margin-inline: auto; }
   .rules { grid-template-columns: minmax(0, 1fr); }
   .cover .wrap { padding-block: 32px 80px; }
 }
+
+/* Consistency pass (screen only, print layout untouched): full-width components, even card spacing, better line breaks */
+@media screen {
+  p, li, dd, dt, td, th, figcaption, label, .tip, .note, .lede { text-wrap: pretty; }
+  .cover .dont, .cover .pill, .tag, .for, .model { text-wrap: balance; }
+  .naked-note, .dose, .calc { max-width: none; }
+}
+
+@media screen { .rules { gap: 16px; } }
 </style>
 
 <header class="cover">

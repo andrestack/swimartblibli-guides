@@ -175,6 +175,39 @@ footer p { color: #E6F1FA; max-width: 60ch; margin-inline: auto; }
   th, td { padding: 9px 8px; }
 }
 
+/* Consistency pass (screen only, print layout untouched): full-width components, even card spacing, better line breaks */
+@media screen {
+  p, li, dd, dt, td, th, figcaption, label, .tip, .note, .lede { text-wrap: pretty; }
+  .cover .dont, .cover .pill, .tag, .for, .model { text-wrap: balance; }
+  .naked-note, .dose, .calc { max-width: none; }
+}
+
+@media screen and (max-width: 640px) {
+  table.stk, table.stk tbody { display: block; }
+  table.stk thead { display: none; }
+  table.stk { border-top: 2px solid var(--deep); }
+  table.stk tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 12px; }
+  table.stk tbody tr:nth-child(even) { background: var(--foam); }
+  table.stk tbody tr td { background: transparent; padding: 0; }
+  table.stk td:first-child { font-weight: 700; color: var(--deep); }
+  table.stk td:nth-child(n+3) { grid-column: 1 / -1; font-size: 0.93rem; color: var(--muted); }
+  table.stk.stk-all tr { grid-template-columns: minmax(0, 1fr); }
+  table.stk.stk-all td { grid-column: 1 / -1; font-size: 0.95rem; color: var(--ink); }
+  table.stk.stk-all td:first-child { font-size: 1rem; color: var(--deep); }
+  table.stk.stk-all td:nth-child(2)::before { content: "Means: "; font-weight: 700; color: var(--swim); }
+  table.stk.stk-all td:nth-child(3)::before { content: "Fix: "; font-weight: 700; color: var(--swim); }
+  table.stk.stk-often td:nth-child(3)::before { content: "Test: "; font-weight: 700; color: var(--swim); }
+}
+
+@media screen {
+  .three { gap: 16px; }
+  .part { padding: 18px 20px; }
+}
+@media screen and (max-width: 640px) {
+  table.stk tbody tr.key-row { background: var(--copper-soft); box-shadow: inset 4px 0 0 var(--copper); }
+  table.stk tbody tr.key-row td { box-shadow: none; }
+}
+
 .guide-nav { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .guide-nav a { color: #FFFFFF; font-weight: 500; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
 .guide-nav a:focus-visible { outline: 3px solid #F7C935; outline-offset: 3px; }
@@ -277,7 +310,7 @@ a.phone { text-decoration: none; display: inline-block; }
     <h2>Keep the water in range</h2>
     <p class="lede">The Naked system sanitises the water, but it doesn't balance it. These are the ranges Naked recommends.</p>
     <div class="tablewrap keep">
-      <table>
+      <table class="stk stk-often">
         <thead><tr><th>Test</th><th>Aim for</th><th>How often</th></tr></thead>
         <tbody>
           <tr class="key-row"><td>Copper</td><td class="target">0.2–0.5 ppm</td><td>Weekly, or fortnightly in summer</td></tr>
@@ -398,7 +431,7 @@ a.phone { text-decoration: none; display: inline-block; }
   <div class="wrap">
     <h2>Controller alerts</h2>
     <div class="tablewrap keep">
-      <table>
+      <table class="stk stk-all">
         <thead><tr><th>Alert</th><th>What it means</th><th>What to do</th></tr></thead>
         <tbody>
           <tr><td class="code">Low TDS</td><td>Minerals are below 600 ppm.</td><td>Add pool salt or mineral mix.</td></tr>

@@ -145,6 +145,36 @@ footer p { color: #E6F1FA; max-width: 60ch; margin-inline: auto; }
   .cover .wrap { padding-block: 32px 80px; }
 }
 
+/* Consistency pass (screen only, print layout untouched): full-width components, even card spacing, better line breaks */
+@media screen {
+  p, li, dd, dt, td, th, figcaption, label, .tip, .note, .lede { text-wrap: pretty; }
+  .cover .dont, .cover .pill, .tag, .for, .model { text-wrap: balance; }
+  .naked-note, .dose, .calc { max-width: none; }
+}
+
+@media screen and (max-width: 640px) {
+  table.stk, table.stk tbody { display: block; }
+  table.stk thead { display: none; }
+  table.stk { border-top: 2px solid var(--deep); }
+  table.stk tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 12px; }
+  table.stk tbody tr:nth-child(even) { background: var(--foam); }
+  table.stk tbody tr td { background: transparent; padding: 0; }
+  table.stk td:first-child { font-weight: 700; color: var(--deep); }
+  table.stk td:nth-child(n+3) { grid-column: 1 / -1; font-size: 0.93rem; color: var(--muted); }
+  table.stk.stk-all tr { grid-template-columns: minmax(0, 1fr); }
+  table.stk.stk-all td { grid-column: 1 / -1; font-size: 0.95rem; color: var(--ink); }
+  table.stk.stk-all td:first-child { font-size: 1rem; color: var(--deep); }
+  table.stk.stk-all td:nth-child(2)::before { content: "Means: "; font-weight: 700; color: var(--swim); }
+  table.stk.stk-all td:nth-child(3)::before { content: "Fix: "; font-weight: 700; color: var(--swim); }
+  table.stk.stk-often td:nth-child(3)::before { content: "Test: "; font-weight: 700; color: var(--swim); }
+}
+
+@media screen {
+  .item, .kit, .safety { padding: 18px 20px; }
+  .item { align-content: stretch; grid-template-rows: auto auto 1fr auto; }
+  .item > ul { align-content: start; }
+}
+
 .guide-nav { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .guide-nav a { color: #FFFFFF; font-weight: 500; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
 .guide-nav a:focus-visible { outline: 3px solid #F7C935; outline-offset: 3px; }
@@ -348,7 +378,7 @@ a.phone { text-decoration: none; display: inline-block; }
   <div class="wrap">
     <h2>Water targets</h2>
     <div class="tablewrap">
-      <table>
+      <table class="stk">
         <thead><tr><th>Test</th><th>Aim for</th><th>Why it matters</th></tr></thead>
         <tbody>
           <tr><td>Free chlorine</td><td class="target">1–3 ppm</td><td>Kills bacteria and algae. Below 1 ppm and the pool can turn in days.</td></tr>
